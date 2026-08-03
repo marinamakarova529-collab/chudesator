@@ -198,6 +198,10 @@ textarea{min-height:120px;resize:vertical}
   transition:.25s
 }
 .toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.click-spark-layer{
+  position:fixed;inset:0;width:100%;height:100%;
+  pointer-events:none;z-index:75;display:block;
+}
 .confetti-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:70}
 .confetti-piece{position:absolute;top:-20px;font-size:22px;animation:fall 1.8s linear forwards}
 @keyframes fall{
@@ -368,6 +372,74 @@ textarea{min-height:120px;resize:vertical}
   100%{opacity:0}
 }
 
+.chudilka-wrap{
+  position:relative;
+  display:block;
+}
+.chudilka-wrap--hero{
+  width:100%;
+  cursor:pointer;
+}
+.emotion-stage .chudilka-wrap{
+  position:relative;
+  z-index:1;
+  width:min(330px,82vw);
+  margin:0 auto -18px;
+}
+.emotion-stage .chudilka-wrap > .mascot-mini{
+  margin:0 auto;
+}
+.chudilka-wrap.chudilka-react{
+  animation:chudilkaReact .58s ease-out;
+}
+@keyframes chudilkaReact{
+  0%{transform:translateY(0) rotate(0deg)}
+  22%{transform:translateY(-14px) rotate(-4deg)}
+  48%{transform:translateY(-7px) rotate(3deg)}
+  72%{transform:translateY(-2px) rotate(-1.5deg)}
+  100%{transform:translateY(0) rotate(0deg)}
+}
+.chudilka-star-pop{
+  position:absolute;
+  z-index:3;
+  font-size:clamp(13px,2.8vw,17px);
+  line-height:1;
+  pointer-events:none;
+  animation:chudilkaStarPop .62s ease-out forwards;
+  filter:drop-shadow(0 1px 3px rgba(143,106,216,.28));
+}
+@keyframes chudilkaStarPop{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.35) rotate(-18deg)}
+  28%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(8deg)}
+  100%{opacity:0;transform:translate(-50%,-90%) scale(.75) rotate(16deg)}
+}
+.chudilka-pocket{
+  position:absolute;
+  left:38%;
+  top:62%;
+  width:22%;
+  height:16%;
+  pointer-events:none;
+  z-index:2;
+}
+.pocket-item{
+  position:absolute;
+  left:50%;
+  bottom:0;
+  font-size:clamp(13px,2.8vw,17px);
+  line-height:1;
+  pointer-events:none;
+  animation:pocketItemFloat 2.5s ease-in-out forwards;
+  filter:drop-shadow(0 2px 5px rgba(143,106,216,.22));
+}
+@keyframes pocketItemFloat{
+  0%{opacity:0;transform:translate(-50%,4px) scale(.55) rotate(-6deg)}
+  18%{opacity:.88}
+  45%{transform:translate(-50%,-22px) scale(1) rotate(5deg)}
+  68%{transform:translate(-50%,-18px) scale(.96) rotate(-4deg)}
+  100%{opacity:0;transform:translate(-50%,-34px) scale(.72) rotate(3deg)}
+}
+
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   .splash{transition:none}
@@ -376,6 +448,10 @@ textarea{min-height:120px;resize:vertical}
   .toast{transition:none}
   .hero img,
   .mascot-mini{animation:none}
+  .click-spark-layer{display:none}
+  .chudilka-wrap.chudilka-react,
+  .chudilka-star-pop,
+  .pocket-item{animation:none!important}
   .confetti-piece,
   .spark-piece,
   .firework-ring,

@@ -516,7 +516,7 @@ function communityScreen() {
 
 function myMiraclesScreen() {
   currentScreen = "my-miracles";
-  setActiveNav("");
+  setActiveNav("my-miracles");
   app.innerHTML = `
     ${screenHead("Мои чудеса")}
     <div class="actions" style="margin-bottom:16px">
